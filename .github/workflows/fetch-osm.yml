@@ -1,0 +1,23 @@
+name: fetch-osm
+on:
+  push:
+    paths: ["FETCH_TRIGGER"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch OSM layers
+        run: python3 tools/osm/fetch.py
+      - name: Commit data
+        run: |
+          git config user.name "osm-bot"
+          git config user.email "osm-bot@users.noreply.github.com"
+          git add -f data
+          if git diff --cached --quiet; then echo "no changes"; else
+            git commit -m "osm data $(date -u +%FT%TZ)"
+            git push origin HEAD:${GITHUB_REF_NAME}
+          fi
