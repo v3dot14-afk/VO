@@ -90,7 +90,7 @@ def chain(ways):
             seg = segs[j] if e == 0 else segs[j][::-1]
             line.extend(seg[1:])
         for _ in range(len(segs)):
-            nxt = [(j, e) for (j, e in ends[key(line[0])] if not used[j]]
+            nxt = [(j, e) for (j, e) in ends[key(line[0])] if not used[j]]
             if not nxt:
                 break
             j, e = nxt[0]
