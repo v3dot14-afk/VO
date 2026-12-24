@@ -11,8 +11,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Fetch OSM layers
-        run: python3 tools/osm/fetch.py
+        run: |
+          mkdir -p data
+          set -o pipefail
+          python3 tools/osm/fetch.py 2>&1 | tee data/fetch.log
       - name: Commit data
+        if: always()
         run: |
           git config user.name "osm-bot"
           git config user.email "osm-bot@users.noreply.github.com"
