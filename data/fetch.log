@@ -1,4 +1,49 @@
-  File "/home/runner/work/VO/VO/tools/osm/fetch.py", line 93
-    nxt = [(j, e) for (j, e in ends[key(line[0])] if not used[j]]
-                                                                ^
-SyntaxError: closing parenthesis ']' does not match opening parenthesis '('
+bbox=59.907,30.163,59.966,30.330  instances=3
+== buildings.geojson
+    ok overpass.kumi.systems 15595KB 16s
+  -> buildings.geojson: 11632 features, 5483 KB
+== roads.geojson
+    fail overpass.kumi.systems: HTTPError: HTTP Error 504: Gateway Timeout
+    fail overpass.private.coffee: HTTPError: HTTP Error 504: Gateway Timeout
+    ok overpass-api.de 24212KB 3s
+  -> roads.geojson: 43466 features, 8843 KB
+== coast.geojson
+    fail overpass.kumi.systems: HTTPError: HTTP Error 504: Gateway Timeout
+    fail overpass.private.coffee: HTTPError: HTTP Error 504: Gateway Timeout
+    ok overpass-api.de 27KB 1s
+  -> coast.geojson: 2 features, 8 KB
+== water.geojson
+    fail overpass.kumi.systems: HTTPError: HTTP Error 504: Gateway Timeout
+    fail overpass.private.coffee: HTTPError: HTTP Error 504: Gateway Timeout
+    ok overpass-api.de 791KB 64s
+  -> water.geojson: 85 features, 241 KB
+== green.geojson
+    fail overpass.kumi.systems: HTTPError: HTTP Error 504: Gateway Timeout
+    fail overpass.private.coffee: HTTPError: HTTP Error 504: Gateway Timeout
+    ok overpass-api.de 4342KB 59s
+  -> green.geojson: 5628 features, 1690 KB
+== rail.geojson
+    fail overpass.kumi.systems: HTTPError: HTTP Error 504: Gateway Timeout
+    fail overpass.private.coffee: HTTPError: HTTP Error 504: Gateway Timeout
+    ok overpass-api.de 567KB 40s
+  -> rail.geojson: 401 features, 193 KB
+== island.geojson
+    fail overpass.kumi.systems: HTTPError: HTTP Error 504: Gateway Timeout
+    fail overpass.private.coffee: HTTPError: HTTP Error 504: Gateway Timeout
+    ok overpass-api.de 42KB 1s
+    fail overpass-api.de: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+    fail overpass.kumi.systems: HTTPError: HTTP Error 504: Gateway Timeout
+    fail overpass.private.coffee: HTTPError: HTTP Error 504: Gateway Timeout
+    fail overpass-api.de: HTTPError: HTTP Error 502: Bad Gateway
+    fail overpass.kumi.systems: HTTPError: HTTP Error 504: Gateway Timeout
+    fail overpass.private.coffee: HTTPError: HTTP Error 504: Gateway Timeout
+    ok overpass-api.de 42KB 1s
+    fail overpass-api.de: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+  ERROR island.geojson: RuntimeError: overpass failed after 3 tries: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "/home/runner/work/VO/VO/tools/osm/fetch.py", line 231, in main
+    j = overpass(query)
+  File "/home/runner/work/VO/VO/tools/osm/fetch.py", line 47, in overpass
+    raise RuntimeError(f"overpass failed after {tries} tries: {last}")
+RuntimeError: overpass failed after 3 tries: Expecting value: line 1 column 1 (char 0)
+DONE (non-core failed: ['island.geojson'])
