@@ -1,0 +1,23 @@
+{
+  "name": "vo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/v3dot14-afk/VO.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/v3dot14-afk/VO/issues"
+  },
+  "homepage": "https://github.com/v3dot14-afk/VO#readme",
+  "dependencies": {
+    "three": "^0.160.0"
+  }
+}
